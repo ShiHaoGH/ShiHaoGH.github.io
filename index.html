@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya | Web Developer & Desainer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a192f;
+            color: #ccd6f6;
+        }
+        
+        /* Efek gradien pada teks */
+        .text-gradient {
+            background: linear-gradient(90deg, #64ffda, #00c6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Animasi untuk kartu proyek */
+        .project-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Animasi untuk section saat di-scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar (opsional) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a192f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #64ffda;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52d3b4;
+        }
+    </style>
+</head>
+<body class="leading-relaxed antialiased selection:bg-teal-300 selection:text-teal-900">
+
+    <!-- Header / Navbar -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-opacity-90 backdrop-blur-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gradient">JS</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-gray-300 hover:text-teal-300 transition-colors">Tentang Saya</a>
+                <a href="#projects" class="text-gray-300 hover:text-teal-300 transition-colors">Proyek</a>
+                <a href="#skills" class="text-gray-300 hover:text-teal-300 transition-colors">Keahlian</a>
+                <a href="#contact" class="px-4 py-2 border border-teal-300 rounded-md text-teal-300 hover:bg-teal-300 hover:bg-opacity-10 transition-colors">Hubungi Saya</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 focus:outline-none">
+                <i data-feather="menu"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#about" class="block py-2 text-gray-300 hover:text-teal-300">Tentang Saya</a>
+            <a href="#projects" class="block py-2 text-gray-300 hover:text-teal-300">Proyek</a>
+            <a href="#skills" class="block py-2 text-gray-300 hover:text-teal-300">Keahlian</a>
+            <a href="#contact" class="block mt-2 py-2 text-center border border-teal-300 rounded-md text-teal-300 hover:bg-teal-300 hover:bg-opacity-10">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center">
+            <div class="max-w-3xl">
+                <p class="text-teal-300 text-lg mb-2">Hai, nama saya</p>
+                <h1 class="text-4xl md:text-7xl font-bold text-gray-100">Jhon Doe.</h1>
+                <h2 class="text-4xl md:text-7xl font-bold text-gray-400 mt-2">Saya membangun <span id="typing-text"></span></h2>
+                <p class="mt-6 max-w-xl text-gray-400">
+                    Saya seorang pengembang perangkat lunak yang bersemangat dalam menciptakan solusi digital yang indah dan fungsional. Saat ini, saya fokus membangun produk yang dapat diakses dan berpusat pada pengguna.
+                </p>
+                <div class="mt-8 flex gap-4">
+                    <a href="#projects" class="px-6 py-3 bg-teal-400 text-gray-900 font-semibold rounded-md hover:bg-teal-300 transition-colors">Lihat Karya Saya</a>
+                    <a href="mailto:emailanda@example.com" class="px-6 py-3 border border-gray-400 rounded-md text-gray-300 hover:bg-gray-700 hover:bg-opacity-30 transition-colors">Kirim Email</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 fade-in-section">
+            <h2 class="text-3xl font-bold mb-2 text-gray-100 flex items-center">
+                <span class="text-teal-300 mr-2">01.</span> Tentang Saya
+                <span class="ml-4 h-px w-20 bg-gray-600"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-10 mt-8">
+                <div class="md:col-span-3 text-gray-400 space-y-4">
+                    <p>
+                        Halo! Nama saya Jhon dan saya menikmati membuat hal-hal yang hidup di internet. Minat saya dalam pengembangan web dimulai pada tahun 2020 ketika saya memutuskan untuk mencoba mengedit tema Tumblr khusus — ternyata membuat tombol `reblog` khusus telah mengajarkan saya banyak hal tentang HTML & CSS!
+                    </p>
+                    <p>
+                        Maju cepat hingga hari ini, saya telah memiliki kesempatan untuk bekerja di sebuah <span class="text-teal-300">agensi periklanan</span>, sebuah <span class="text-teal-300">perusahaan rintisan</span>, dan sebuah <span class="text-teal-300">perusahaan besar</span>. Fokus utama saya saat ini adalah membangun produk dan pengalaman digital yang inklusif dan dapat diakses di Upstatement untuk berbagai klien.
+                    </p>
+                    <p>
+                        Berikut adalah beberapa teknologi yang sering saya gunakan:
+                    </p>
+                    <ul class="grid grid-cols-2 gap-2 text-sm">
+                        <li class="flex items-center"><i data-feather="chevron-right" class="w-4 h-4 text-teal-300"></i>JavaScript (ES6+)</li>
+                        <li class="flex items-center"><i data-feather="chevron-right" class="w-4 h-4 text-teal-300"></i>React</li>
+                        <li class="flex items-center"><i data-feather="chevron-right" class="w-4 h-4 text-teal-300"></i>Node.js</li>
+                        <li class="flex items-center"><i data-feather="chevron-right" class="w-4 h-4 text-teal-300"></i>TypeScript</li>
+                        <li class="flex items-center"><i data-feather="chevron-right" class="w-4 h-4 text-teal-300"></i>Next.js</li>
+                        <li class="flex items-center"><i data-feather="chevron-right" class="w-4 h-4 text-teal-300"></i>Tailwind CSS</li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2 flex justify-center items-start">
+                    <div class="w-64 h-64 relative group">
+                        <div class="absolute inset-0 bg-teal-300 rounded-lg transform transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                        <img src="https://placehold.co/400x400/0a192f/ccd6f6?text=Foto+Anda" alt="Foto Profil" class="absolute inset-0 w-full h-full object-cover rounded-lg filter grayscale hover:grayscale-0 transition-all duration-300">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 fade-in-section">
+            <h2 class="text-3xl font-bold mb-8 text-gray-100 flex items-center">
+                <span class="text-teal-300 mr-2">02.</span> Proyek Unggulan
+                <span class="ml-4 h-px w-20 bg-gray-600"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project Card 1 -->
+                <div class="project-card bg-[#112240] rounded-lg shadow-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <i data-feather="folder" class="w-10 h-10 text-teal-300"></i>
+                            <div class="space-x-2">
+                                <a href="#" class="text-gray-400 hover:text-teal-300"><i data-feather="github"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-teal-300"><i data-feather="external-link"></i></a>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-100 mb-2">Aplikasi E-commerce</h3>
+                        <p class="text-gray-400 text-sm">
+                            Platform e-commerce lengkap yang dibangun dengan Next.js, Stripe untuk pembayaran, dan Tailwind CSS untuk styling.
+                        </p>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500 flex flex-wrap gap-2">
+                        <span>Next.js</span><span>Stripe</span><span>Tailwind CSS</span><span>Prisma</span>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="project-card bg-[#112240] rounded-lg shadow-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <i data-feather="folder" class="w-10 h-10 text-teal-300"></i>
+                            <div class="space-x-2">
+                                <a href="#" class="text-gray-400 hover:text-teal-300"><i data-feather="github"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-teal-300"><i data-feather="external-link"></i></a>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-100 mb-2">Dasbor Analitik</h3>
+                        <p class="text-gray-400 text-sm">
+                            Aplikasi web untuk memvisualisasikan data dengan grafik interaktif menggunakan React dan D3.js.
+                        </p>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500 flex flex-wrap gap-2">
+                        <span>React</span><span>D3.js</span><span>Chart.js</span><span>Express</span>
+                    </div>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="project-card bg-[#112240] rounded-lg shadow-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <i data-feather="folder" class="w-10 h-10 text-teal-300"></i>
+                            <div class="space-x-2">
+                                <a href="#" class="text-gray-400 hover:text-teal-300"><i data-feather="github"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-teal-300"><i data-feather="external-link"></i></a>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-100 mb-2">Aplikasi Chat Real-time</h3>
+                        <p class="text-gray-400 text-sm">
+                            Aplikasi perpesanan instan yang dibangun dengan Socket.io, Node.js, dan database Firestore.
+                        </p>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500 flex flex-wrap gap-2">
+                        <span>Socket.io</span><span>Node.js</span><span>Firebase</span><span>React</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 fade-in-section">
+            <h2 class="text-3xl font-bold mb-8 text-gray-100 flex items-center">
+                <span class="text-teal-300 mr-2">03.</span> Keahlian & Teknologi
+                <span class="ml-4 h-px w-20 bg-gray-600"></span>
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
+                <!-- Skill Item -->
+                <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/javascript/javascript-icon.svg" alt="JavaScript" class="w-12 h-12">
+                    <p class="text-gray-300">JavaScript</p>
+                </div>
+                <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/typescriptlang/typescriptlang-icon.svg" alt="TypeScript" class="w-12 h-12">
+                    <p class="text-gray-300">TypeScript</p>
+                </div>
+                <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/reactjs/reactjs-icon.svg" alt="React" class="w-12 h-12">
+                    <p class="text-gray-300">React</p>
+                </div>
+                <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/nodejs/nodejs-icon.svg" alt="Node.js" class="w-12 h-12">
+                    <p class="text-gray-300">Node.js</p>
+                </div>
+                <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind CSS" class="w-12 h-12">
+                    <p class="text-gray-300">Tailwind CSS</p>
+                </div>
+                 <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/nextjs/nextjs-icon.svg" alt="Next.js" class="w-12 h-12">
+                    <p class="text-gray-300">Next.js</p>
+                </div>
+                 <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="Figma" class="w-12 h-12">
+                    <p class="text-gray-300">Figma</p>
+                </div>
+                 <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" class="w-12 h-12">
+                    <p class="text-gray-300">Git</p>
+                </div>
+                 <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/docker/docker-icon.svg" alt="Docker" class="w-12 h-12">
+                    <p class="text-gray-300">Docker</p>
+                </div>
+                <div class="p-4 bg-[#112240] rounded-lg flex flex-col items-center justify-center space-y-2">
+                    <img src="https://www.vectorlogo.zone/logos/postgresql/postgresql-icon.svg" alt="PostgreSQL" class="w-12 h-12">
+                    <p class="text-gray-300">PostgreSQL</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 text-center fade-in-section">
+             <h2 class="text-xl font-semibold text-teal-300 mb-2">04. Apa Selanjutnya?</h2>
+             <h3 class="text-4xl md:text-5xl font-bold text-gray-100 mb-4">Hubungi Saya</h3>
+             <p class="max-w-lg mx-auto text-gray-400 mb-8">
+                Saat ini saya terbuka untuk peluang baru, dan kotak masuk saya selalu terbuka. Apakah Anda memiliki pertanyaan atau hanya ingin menyapa, saya akan berusaha sebaik mungkin untuk membalas Anda!
+             </p>
+             <a href="mailto:emailanda@example.com" class="inline-block px-8 py-4 border border-teal-300 rounded-md text-teal-300 hover:bg-teal-300 hover:bg-opacity-10 transition-colors">
+                Katakan Halo
+             </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-gray-500 text-sm">
+        <div class="flex justify-center space-x-6 mb-4">
+            <a href="#" class="hover:text-teal-300 transition-colors"><i data-feather="github"></i></a>
+            <a href="#" class="hover:text-teal-300 transition-colors"><i data-feather="linkedin"></i></a>
+            <a href="#" class="hover:text-teal-300 transition-colors"><i data-feather="twitter"></i></a>
+            <a href="#" class="hover:text-teal-300 transition-colors"><i data-feather="instagram"></i></a>
+        </div>
+        <p>Didesain & Dibangun oleh Jhon Doe</p>
+        <p class="text-xs mt-1">Terinspirasi oleh Brittany Chiang</p>
+    </footer>
+
+
+    <script>
+        // Inisialisasi Feather Icons
+        feather.replace();
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Efek mengetik pada Hero Section
+        const typingText = document.getElementById('typing-text');
+        const phrases = ['aplikasi web yang modern.', 'pengalaman digital yang luar biasa.', 'solusi perangkat lunak yang andal.'];
+        let phraseIndex = 0;
+        let letterIndex = 0;
+        let currentPhrase = '';
+        let isDeleting = false;
+
+        function type() {
+            const current = phrases[phraseIndex];
+            if (isDeleting) {
+                currentPhrase = current.substring(0, letterIndex - 1);
+                letterIndex--;
+            } else {
+                currentPhrase = current.substring(0, letterIndex + 1);
+                letterIndex++;
+            }
+
+            typingText.innerHTML = currentPhrase + '<span class="animate-ping">|</span>';
+
+            let typeSpeed = 200;
+            if (isDeleting) {
+                typeSpeed /= 2;
+            }
+
+            if (!isDeleting && letterIndex === current.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && letterIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        document.addEventListener('DOMContentLoaded', type);
+
+        // Header shadow on scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg', 'bg-[#0a192f]');
+            } else {
+                header.classList.remove('shadow-lg', 'bg-[#0a192f]');
+            }
+        });
+
+        // Animasi fade-in untuk section saat di-scroll
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+
+</body>
+</html>
