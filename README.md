@@ -97,6 +97,6 @@ Proyek ini berada di bawah Lisensi MIT. Anda bebas untuk menggunakan, memodifika
 ---
 
 <div align="center">
-  <h3>Dibuat dengan ❤️ dan banyak ☕ oleh [Nama Anda]</h3>
+  <h3>Dibuat dengan ❤️ dan banyak ☕ oleh ShiHaoGH</h3>
   <p>Terima kasih telah berkunjung!</p>
 </div>
